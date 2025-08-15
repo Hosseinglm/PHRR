@@ -1,16 +1,4 @@
 #!/usr/bin/env python3
-"""
-PHRR: Predictive Hospital Readmission Risk - Simplified Version
-
-A streamlined machine learning pipeline for predicting hospital readmission 
-that works with basic Python packages and handles missing dependencies gracefully.
-
-Usage:
-    python phrr_simple.py
-
-Requirements (minimal):
-    pip install pandas numpy scikit-learn matplotlib
-"""
 
 import pandas as pd
 import numpy as np
@@ -85,12 +73,12 @@ class SimplePHRRPipeline:
         self.models = {}
         self.results = {}
         
-        print("🏥 PHRR: Predictive Hospital Readmission Risk")
+        print("PHRR: Predictive Hospital Readmission Risk")
         print("=" * 60)
         
     def load_data(self):
         """Load core MIMIC-III tables"""
-        print("📊 Step 1: Loading Data")
+        print("Step 1: Loading Data")
         print("-" * 40)
         
         # Find and load core tables
@@ -143,7 +131,7 @@ class SimplePHRRPipeline:
     
     def create_target_variable(self):
         """Create 30-day readmission target"""
-        print("\n🎯 Step 2: Target Variable Creation")
+        print("\n Step 2: Target Variable Creation")
         print("-" * 40)
         
         admissions = self.tables['ADMISSIONS'].copy()
@@ -243,7 +231,7 @@ class SimplePHRRPipeline:
 
     def engineer_features(self):
         """Create features for modeling"""
-        print("\n🔧 Step 3: Feature Engineering")
+        print("\n Step 3: Feature Engineering")
         print("-" * 40)
 
         df = self.target_df.copy()
@@ -334,7 +322,7 @@ class SimplePHRRPipeline:
 
     def train_models(self):
         """Train machine learning models"""
-        print("\n🤖 Step 4: Model Training")
+        print("\n Step 4: Model Training")
         print("-" * 40)
 
         # Split data
@@ -428,7 +416,7 @@ class SimplePHRRPipeline:
 
     def evaluate_models(self):
         """Evaluate all models"""
-        print("\n📈 Step 5: Model Evaluation")
+        print("\n Step 5: Model Evaluation")
         print("-" * 40)
 
         results = {}
@@ -499,7 +487,7 @@ class SimplePHRRPipeline:
     def show_glm_summary(self):
         """Show detailed GLM summary if available"""
         if 'glm_binomial' in self.models:
-            print("\n📊 GLM (Binomial) Model Summary")
+            print("\n GLM (Binomial) Model Summary")
             print("=" * 50)
             glm_model = self.models['glm_binomial']['model']
             print(glm_model.summary())
@@ -522,10 +510,10 @@ class SimplePHRRPipeline:
     def create_simple_plots(self):
         """Create basic evaluation plots"""
         if not HAS_MATPLOTLIB:
-            print("⚠ Matplotlib not available - skipping plots")
+            print(" Matplotlib not available - skipping plots")
             return
 
-        print("\n📊 Step 6: Creating Visualizations")
+        print("\n Step 6: Creating Visualizations")
         print("-" * 40)
 
         fig, axes = plt.subplots(1, 2, figsize=(12, 5))
@@ -570,7 +558,7 @@ class SimplePHRRPipeline:
 
     def print_summary(self):
         """Print results summary"""
-        print("\n📋 Results Summary")
+        print("\n Results Summary")
         print("=" * 60)
 
         # Create results table
@@ -584,11 +572,11 @@ class SimplePHRRPipeline:
         # Best model
         best_model = max(self.results.keys(), key=lambda x: self.results[x]['metrics']['auroc'])
         best_auroc = self.results[best_model]['metrics']['auroc']
-        print(f"\n🏆 Best Model: {best_model} (AUROC: {best_auroc:.3f})")
+        print(f"\n Best Model: {best_model} (AUROC: {best_auroc:.3f})")
 
     def run_pipeline(self):
         """Run the complete pipeline"""
-        print("🚀 Starting PHRR Pipeline")
+        print("Starting PHRR Pipeline")
         print("=" * 60)
 
         try:
@@ -604,7 +592,7 @@ class SimplePHRRPipeline:
             if HAS_GLM and 'glm_binomial' in self.models:
                 self.show_glm_summary()
 
-            print("\n🎉 Pipeline completed successfully!")
+            print("\n Pipeline completed successfully!")
             return self.results
 
         except Exception as e:
@@ -620,8 +608,8 @@ def main():
     results = pipeline.run_pipeline()
 
     if results:
-        print("\n✅ Analysis completed!")
-        print("Key findings:")
+        print("\n .:.Analysis completed.:.")
+        print("\n Key findings:")
         for model_name, result in results.items():
             auroc = result['metrics']['auroc']
             precision_10 = result['metrics']['precision_at_10pct']
